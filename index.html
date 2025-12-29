@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🌐 Professional Network Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    <div class="confetti" id="confetti"></div>
+    
+    <div class="container">
+        <!-- Welcome Screen -->
+        <div class="screen screen-active" id="welcome">
+            <h1>🌐 Network Fundamentals Quiz</h1>
+            <p class="welcome-text">
+                Professional Quiz with 25 Questions from PDF • Advanced Animations • Mobile Responsive
+            </p>
+            <button class="btn" onclick="showSetup()">🚀 Start Quiz</button>
+        </div>
+
+        <!-- Setup Screen -->
+        <div class="screen" id="setup">
+            <h1>⚙️ Quiz Setup</h1>
+            <p class="setup-text">Select Number of Questions:</p>
+            <input type="number" class="number-input" id="questionCount" min="5" max="25" value="15">
+            <div class="count-display">
+                <span id="selectedCount">15</span> Questions Ready
+            </div>
+            <button class="btn start-btn" onclick="startQuiz()">🎯 Begin Quiz</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div class="screen" id="quiz">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="question-container" id="questionContainer">
+                <div class="question-number" id="questionNumber">1</div>
+                <div class="question-text" id="questionText">Loading...</div>
+                <div class="answers" id="answers"></div>
+                <div class="feedback" id="feedback"></div>
+            </div>
+            <button class="btn next-btn" id="nextBtn" onclick="nextQuestion()">Next Question ➡️</button>
+        </div>
+
+        <!-- Results Screen -->
+        <div class="screen" id="results">
+            <h1>🏆 YOUR FINAL RESULTS</h1>
+            <div class="score-display" id="finalScore">0 / 0</div>
+            <div class="grade-badge" id="gradeBadge">Calculating...</div>
+            <div class="results-stats" id="resultsStats"></div>
+            <div class="score-message" id="scoreMessage"></div>
+            <div class="results-actions">
+                <button class="btn" onclick="restartQuiz()">🔄 Take Quiz Again</button>
+                <button class="btn download-btn" onclick="downloadResults()">📥 Download Results</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
